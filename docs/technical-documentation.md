@@ -19,6 +19,9 @@ All features start from one `DOMContentLoaded` listener. Each feature is its own
 | `initBeyondEarth()` | Fetches the latest APOD entry from NASA, renders image or video details, and keeps request, empty-data, and image-load errors inside the section |
 | `getApodImageUrl()` / `getSafeWebUrl()` / `formatApodDate()` | Select an image URL (preferring `hdurl`), validate external links, and format the publication date |
 | `appendSafeMarkup()` | Renders NASA's formatted explanation and credit using a small allowlist of HTML elements and safe web links |
+| `initReadingProgress()` | Updates the fixed progress bar from scroll position and current document height; scroll/resize events are animation-frame scheduled, and `ResizeObserver` plus `load` account for content and image size changes |
+| `initAchievementCounters()` | Counts `.project-card` and `.design-card` elements, displays the calculated totals immediately, animates each total once with `IntersectionObserver`, and watches only the project/design card containers for additions or removals |
+| `initGlobalSearch()` | Builds a case-insensitive search index from section headings, articles, and skill groups; renders matching excerpts and handles keyboard selection, shortcuts, outside clicks, and navigation/highlighting |
 
 ## Data flow
 - **Theme:** click → toggle attribute → write to `localStorage`. On load → read `localStorage` → apply.
@@ -26,6 +29,29 @@ All features start from one `DOMContentLoaded` listener. Each feature is its own
 - **Project filter/sort:** search input, tag-chip click, or sort selection → `update()` → cards are reordered and filtered → counter and empty state refresh.
 - **Form:** `submit` → `preventDefault()` → validate name, email, message, and topic → show inline errors and a summary status, or save visitor details, reset the form, refresh the greeting, and show success.
 - **APOD:** page load → request one entry from NASA's public APOD endpoint → validate the response array → render its text and image/video; failures show a section-local message. Image load failures replace the image with an explanation and a link to NASA.
+- **Reading progress:** scroll, resize, document load, or body-size change → calculate `scrollTop / (scrollHeight - viewportHeight)` → update the bar transform and its accessible percentage. The value is clamped from 0 to 100; a page without a scrollable range remains at 0.
+- **Achievement counters:** count project/design cards from their existing sections → update the stored target when section children change → animate from zero on first intersection. If reduced motion is requested or `IntersectionObserver` is unavailable, show the calculated total immediately.
+- **Global search:** index live section/card text and headings → require every query word to partially match the case-folded record → show up to eight results with a contextual excerpt. The index observes page-section text/child changes, which includes asynchronously rendered APOD content. Selecting a result scrolls to its source and briefly outlines it.
+
+## Portfolio search and counters
+
+The global search is DOM-indexed so portfolio content does not need a parallel
+JavaScript data structure. Section records make headings and general content
+searchable; article and skill-group records provide focused titles and result
+snippets. Visible text and image alternative text are indexed. Results use
+text content rather than HTML, and clicking one scrolls to the source node. If
+a project is hidden by the existing project filter, the filter is cleared
+before navigation. The search dropdown is a listbox with
+`aria-expanded`, `aria-activedescendant`, and `aria-selected` state; the input
+supports arrow-key selection, Enter, Escape, and Ctrl/Cmd+K.
+
+The two About-section totals are computed from `.project-card` and
+`.design-card` nodes. The totals are present before the intersection callback
+so they remain useful when observation is unavailable or delayed. Their
+observers run once per counter, while mutation observers watch only the project
+grid and design gallery; counter text updates therefore cannot interrupt their
+own animation. Later card additions or removals update the displayed totals
+without replaying an already completed animation.
 
 ## Contact form validation
 - Native constraints include `required`, name minimum/maximum lengths, an email
@@ -53,7 +79,9 @@ All features start from one `DOMContentLoaded` listener. Each feature is its own
 
 ## CSS notes
 - Colours and fonts are CSS custom properties on `:root`; dark mode overrides them under `[data-theme="dark"]`.
-- Animations: `.reveal` / `.is-visible` (scroll fade-in), `fade-slide` keyframes (messages), transitions on buttons, chips and cards.
+- Animations: `.reveal` / `.is-visible` (scroll fade-in, with content visible by default if an observer does not fire), `fade-slide` keyframes (messages), transitions on buttons, chips and cards.
+- `.reading-progress` is fixed above the sticky header and uses the existing `--accent`; `.global-search-results` is positioned under the search input, and the header wraps into a compact search/navigation layout on narrower screens.
+- `.search-highlight` briefly outlines a selected search result. Search scrolling and count animation use an immediate/non-animated path for reduced-motion preferences.
 - `.footer-inner` arranges the copyright text, visit timer and back-to-top link in a responsive footer row.
 - `.project-card[hidden] { display: none; }` is required because `display: flex` would otherwise override the `hidden` attribute.
 - A `prefers-reduced-motion` media query disables animation for users who ask for it.
@@ -65,6 +93,8 @@ All features start from one `DOMContentLoaded` listener. Each feature is its own
   invalid fields are highlighted and announced through the status message.
 - The status message and project counter use `aria-live="polite"`.
 - Theme toggle and filter chips expose state with `aria-pressed`.
+- The progress bar exposes its percentage as a `progressbar`; search announces its input/listbox relationship and a no-results status.
+- Counter values are present as text and the search clear button has an accessible name.
 
 ## Browser support
 Tested features use standard APIs (`IntersectionObserver`, `localStorage`, CSS custom properties) supported by current Chrome, Edge, Firefox and Safari. If `IntersectionObserver` is missing, content stays visible without animation.

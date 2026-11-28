@@ -85,6 +85,24 @@ backend. A cross-origin browser request and the current image URL were tested
 successfully. If the endpoint is unavailable, the rest of the portfolio remains
 usable and the APOD section shows a friendly message.
 
+### New in Assignment 4
+
+- **Reading progress:** a slim accent-coloured bar at the top tracks scroll
+  progress and recalculates when the viewport or page content changes.
+- **Achievement counters:** the About section counts the project and design
+  cards in the page and animates each total once when it enters view. The
+  counters update if cards are added or removed.
+- **Global portfolio search:** search headings and content across projects,
+  designs, skills, About, NASA's APOD content, and other sections. Results
+  update as you type, show a matching excerpt, and scroll to and highlight the
+  selected content. Search accepts partial, case-insensitive keywords.
+- Search results support the **Up/Down arrows** and **Enter**; **Escape**
+  closes the list, and **Ctrl+K** or **Cmd+K** focuses search. Use the clear
+  button to reset it. Search and navigation adapt to smaller screens, and
+  animations respect reduced-motion preferences.
+- The search index is built from the page itself, including APOD content after
+  it loads, so project and design details do not need a second data source.
+
 ## Setup Instructions - Run Locally
 
 No build tools or installs are required — this is a static site.
@@ -115,6 +133,13 @@ http://localhost:8000
    is replaced with NASA's latest image, explanation, date, and credit.
 3. **Visit timer:** remain on the page and observe the footer counter advance
    every second.
+4. **Reading progress and achievements:** scroll through the page and check the
+   top progress bar; the project and design totals animate when the About
+   section is visible.
+5. **Global search:** search for a partial term such as "veri", choose a
+   result, and check that the matching section scrolls into view. Try the
+   keyboard shortcuts, the no-results message, clear button, and a narrow
+   viewport.
 
 ## Documentation
 

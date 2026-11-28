@@ -9,6 +9,10 @@
 
 
 <body>
+<div id="reading-progress" class="reading-progress" role="progressbar"
+     aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span></span>
+</div>
 <header class="site-header">
     <div class="wrap header-inner">
         <a class="logo" href="#top">ISR</a>
@@ -23,6 +27,22 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
+
+        <form id="global-search" class="global-search" role="search">
+            <label class="visually-hidden" for="global-search-input">Search the portfolio</label>
+            <input id="global-search-input" type="search" placeholder="Search portfolio..." autocomplete="off"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false"
+                   aria-controls="global-search-list" aria-haspopup="listbox">
+            <button id="global-search-clear" class="global-search-clear" type="button"
+                    aria-label="Clear portfolio search" hidden>&times;</button>
+            <div id="global-search-results" class="global-search-results" hidden>
+                <ul id="global-search-list" class="global-search-list" role="listbox"
+                    aria-label="Portfolio search results"></ul>
+                <p id="global-search-empty" class="global-search-empty" role="status" hidden>
+                    No matching portfolio content. Try another keyword.
+                </p>
+            </div>
+        </form>
 
         <!--AI button for dark/light mode-->
         <button id="theme-toggle" class="theme-toggle" type="button">
@@ -51,6 +71,16 @@
                 <a class="btn btn-primary" href="#projects">See my projects</a>
                 <a class="btn btn-primary" href="#designs">See my designs</a>
                 <a class="btn btn-secondary" href="#contact">Get in touch</a>
+            </div>
+            <div class="achievement-counters" role="group" aria-label="Portfolio achievements">
+                <div class="achievement-counter">
+                    <strong class="counter-value" data-counter="projects">0</strong>
+                    <span>Total Projects</span>
+                </div>
+                <div class="achievement-counter">
+                    <strong class="counter-value" data-counter="designs">0</strong>
+                    <span>Total Designs</span>
+                </div>
             </div>
             </section>
         </div>
