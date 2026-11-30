@@ -10,8 +10,8 @@ personalised greeting, and scroll animations. **Assignment 3** adds a live NASA
 APOD section with loading, empty, media, and error handling.
 
 ## Live Demo
-The Assignment 3 deployment is available at
-[GitHub Pages: Irina's Portfolio](https://irin-ss.github.io/202365690_IrinaSaleem_assignment3/).
+The Assignment 4 deployment is available at
+[GitHub Pages: Irina's Portfolio](https://irin-ss.github.io/202365690-IrinaSaleem-assignment4/).
 
 
 ## Folder Structure
@@ -157,8 +157,9 @@ greeting.
 
 In Assignment 3, Copilot was used to help implement and document the
 NASA APOD section. The existing static project structure was retained; the
-generated suggestions were reviewed, adapted, and tested. Full details and the
-required usage log are in [`docs/ai-usage-report.md`](docs/ai-usage-report.md).
+generated suggestions were reviewed, adapted, and tested.
+
+In Assignment 4, ChatGPT was used to brainstorm new portfolio features and prepare implementation prompts for Copilot in VS Code. Copilot assisted with implementing the reading progress bar, animated achievement counters, and global search functionality, as well as debugging scroll animations and counter behaviour. Full details and the required usage log are in [`docs/ai-usage-report.md`](docs/ai-usage-report.md).
 
 ## Browser Support
 
